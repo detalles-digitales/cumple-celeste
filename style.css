@@ -1,0 +1,453 @@
+:root {
+  --bg-black: #09090b;
+  --card-dark: rgba(18, 18, 22, 0.88);
+  --akatsuki-red: #dc2626;
+  --crimson-glow: #991b1b;
+  --text-light: #f4f4f5;
+  --text-muted: #a1a1aa;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #000;
+  color: var(--text-light);
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* PORTADA INICIAL SHARINGAN */
+.cover-screen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #3b0707 0%, #050505 85%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 1000;
+  padding: 24px;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.cover-box {
+  max-width: 360px;
+}
+
+.sharingan-intro {
+  width: 145px;
+  height: 145px;
+  object-fit: contain;
+  margin-bottom: 24px;
+  filter: drop-shadow(0 0 25px rgba(220, 38, 38, 0.85));
+  animation: spinSlow 10s linear infinite;
+}
+
+.sharingan-activate {
+  animation: genjutsuZoom 0.8s ease forwards !important;
+}
+
+.uchiha-quote {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #fca5a5;
+  margin-bottom: 28px;
+}
+
+.btn-akatsuki {
+  background: linear-gradient(180deg, #ef4444 0%, #991b1b 100%);
+  color: #fff;
+  border: 1.5px solid #fca5a5;
+  padding: 15px 26px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.6);
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.btn-akatsuki:active {
+  transform: scale(0.95);
+}
+
+.hint-text {
+  display: block;
+  margin-top: 14px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* MARCO MÓVIL PRINCIPAL */
+.mobile-frame {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  height: 100dvh;
+  background: linear-gradient(rgba(9, 9, 11, 0.72), rgba(9, 9, 11, 0.85)),
+              url('img/fondo-nubes.jpg') center/cover no-repeat;
+  box-shadow: 0 0 50px rgba(220, 38, 38, 0.25);
+  overflow: hidden;
+}
+
+/* BARRA SUPERIOR ESTILO STORIES */
+.top-hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 14px;
+  z-index: 50;
+  background: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, transparent 100%);
+}
+
+.progress-bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.bar {
+  height: 3.5px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+.bar.active {
+  background: var(--akatsuki-red);
+  box-shadow: 0 0 8px var(--akatsuki-red);
+}
+
+.hud-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.slide-indicator {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.music-btn {
+  background: rgba(220, 38, 38, 0.25);
+  border: 1px solid var(--akatsuki-red);
+  color: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+/* CONTENEDOR DE DIAPOSITIVAS HORIZONTALES (SWIPE) */
+.slides-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Firefox */
+}
+
+.slides-container::-webkit-scrollbar {
+  display: none; /* Chrome / Safari */
+}
+
+.slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 65px 20px 70px;
+}
+
+.slide-inner {
+  width: 100%;
+  background: var(--card-dark);
+  border: 1px solid rgba(220, 38, 38, 0.45);
+  border-radius: 20px;
+  padding: 26px 18px;
+  text-align: center;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+}
+
+/* ELEMENTOS DE CADA DIAPOSITIVA */
+.clan-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 2.5px;
+  color: #fca5a5;
+  border: 1px solid var(--akatsuki-red);
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.hero-itachi {
+  width: 210px;
+  max-height: 240px;
+  object-fit: contain;
+  margin: 4px auto 12px;
+  filter: drop-shadow(0 10px 18px rgba(220, 38, 38, 0.45));
+}
+
+.main-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #fff;
+}
+
+.age-tag {
+  margin-top: 6px;
+  font-size: 1rem;
+  color: var(--akatsuki-red);
+  letter-spacing: 1px;
+}
+
+.swipe-hint {
+  margin-top: 18px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  animation: pulseHint 1.6s infinite;
+}
+
+.mini-sharingan {
+  width: 65px;
+  margin-bottom: 12px;
+}
+
+.slide-heading {
+  font-family: 'Cinzel', serif;
+  font-size: 1.35rem;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.slide-sub {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+/* CONTADOR */
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.time-box {
+  background: #141418;
+  border: 1px solid var(--akatsuki-red);
+  border-radius: 12px;
+  padding: 12px 4px;
+}
+
+.time-box span {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--akatsuki-red);
+}
+
+.time-box small {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.dress-code-box {
+  background: rgba(220, 38, 38, 0.12);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 0.85rem;
+}
+
+/* FECHA Y MAPA */
+.date-card {
+  border-top: 1px solid rgba(220, 38, 38, 0.5);
+  border-bottom: 1px solid rgba(220, 38, 38, 0.5);
+  padding: 14px 0;
+  margin: 14px 0;
+}
+
+.month {
+  display: block;
+  letter-spacing: 4px;
+  font-size: 0.85rem;
+  color: var(--akatsuki-red);
+  font-weight: 700;
+}
+
+.day-big {
+  font-family: 'Cinzel', serif;
+  font-size: 3.4rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.day-detail {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.location-card {
+  margin-bottom: 18px;
+}
+
+.venue {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.address {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.full-btn {
+  width: 100%;
+  text-align: center;
+}
+
+/* FORMULARIO RSVP */
+.crow-icon {
+  width: 70px;
+  margin-bottom: 10px;
+}
+
+.rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.input-dark {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #3f3f46;
+  background: #18181b;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.input-dark:focus {
+  outline: none;
+  border-color: var(--akatsuki-red);
+}
+
+.btn-wsp {
+  background: #16a34a;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.closing-phrase {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  color: #fca5a5;
+}
+
+/* FLECHAS INFERIORES */
+.nav-arrows {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 50;
+}
+
+.arrow-btn {
+  background: rgba(24, 24, 27, 0.85);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+/* CUERVOS ANIMADOS */
+.crows-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  overflow: hidden;
+}
+
+.flying-crow {
+  position: absolute;
+  width: 38px;
+  opacity: 0.55;
+  animation: flyAcross linear infinite;
+}
+
+/* KEYFRAMES */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes genjutsuZoom {
+  0% { transform: rotate(0deg) scale(1); }
+  100% { transform: rotate(720deg) scale(2.8); opacity: 0; }
+}
+
+@keyframes floating {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes pulseHint {
+  0%, 100% { opacity: 0.5; transform: translateX(0); }
+  50% { opacity: 1; transform: translateX(6px); }
+}
+
+@keyframes flyAcross {
+  0% { transform: translate(-60px, 100vh) rotate(-15deg); }
+  100% { transform: translate(110vw, -10vh) rotate(20deg); }
+}
+
+.floating { animation: floating 3s ease-in-out infinite; }
+.spin-slow { animation: spinSlow 14s linear infinite; }

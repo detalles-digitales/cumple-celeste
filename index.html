@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Invitación Uchiha - Cumpleaños de Emmanuel</title>
+
+  <!-- Miniatura para compartir en WhatsApp -->
+<title>Invitación Uchiha - Cumpleaños de Celeste</title>
+<meta property="og:title" content="🔴 Estás invitado al Genjutsu - Cumpleaños #22 de Celeste" />
+<meta property="og:description" content="Desliza la invitación para ver las coordenadas de la reunión. ¡No faltes!" />
+<meta property="og:image" content="img/itachi.png" />
+
+  <!-- Fuentes temáticas -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Audio de fondo -->
+  <audio id="bg-music" loop>
+    <source src="audio/itachi_tema.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Contenedor de cuervos animados en segundo plano -->
+  <div id="crows-layer" class="crows-layer"></div>
+
+  <!-- PANTALLA DE APERTURA (GENJUTSU / SHARINGAN) -->
+  <section id="cover" class="cover-screen">
+    <div class="cover-box">
+      <img id="sharingan-eye" src="img/sharingan.png" alt="Mangekyō Sharingan" class="sharingan-intro" />
+      <p class="uchiha-quote">“La realidad puede ser una ilusión… pero esta fiesta es real.”</p>
+      <button id="open-btn" class="btn-akatsuki">
+        🔴 ENTRAR AL GENJUTSU
+      </button>
+      <span class="hint-text">Toca para activar sonido y desliza →</span>
+    </div>
+  </section>
+
+  <!-- APLICACIÓN TIPO DIAPOSITIVAS HORIZONTALES -->
+  <div id="app" class="mobile-frame hidden">
+
+    <!-- Barra superior de progreso estilo Stories + Control de audio -->
+    <div class="top-hud">
+      <div class="progress-bars">
+        <div class="bar active" data-slide="0"></div>
+        <div class="bar" data-slide="1"></div>
+        <div class="bar" data-slide="2"></div>
+        <div class="bar" data-slide="3"></div>
+      </div>
+      <div class="hud-controls">
+        <span class="slide-indicator" id="slide-counter">1 / 4</span>
+        <button id="music-toggle" class="music-btn" aria-label="Música">🔊</button>
+      </div>
+    </div>
+
+    <!-- CARRUSEL HORIZONTAL (4 DIAPOSITIVAS) -->
+    <main id="slider" class="slides-container">
+
+      <!-- DIAPOSITIVA 1: PORTADA DEL FESTEJADO -->
+    <section class="slide">
+      <div class="slide-inner">
+        <span class="clan-badge">CLAN UCHIHA • AKATSUKI</span>
+        <img src="img/itachi.png" alt="Itachi Uchiha" class="hero-itachi floating" />
+        <h1 class="main-title">CELESTE</h1>
+        <p class="age-tag">EDICIÓN ESPECIAL • <strong>22 AÑOS</strong></p>
+        <p class="swipe-hint">Desliza hacia la izquierda ➔</p>
+      </div>
+    </section>
+
+      <!-- DIAPOSITIVA 2: CUENTA REGRESIVA -->
+      <section class="slide">
+        <div class="slide-inner">
+          <img src="img/sharingan.png" alt="Sharingan" class="mini-sharingan spin-slow" />
+          <h2 class="slide-heading">EL ECLIPSE COMIENZA EN</h2>
+          <p class="slide-sub">Prepárate antes de que se agote el tiempo</p>
+
+          <div id="countdown" class="countdown-grid">
+            <div class="time-box"><span id="days">00</span><small>Días</small></div>
+            <div class="time-box"><span id="hours">00</span><small>Horas</small></div>
+            <div class="time-box"><span id="minutes">00</span><small>Min</small></div>
+            <div class="time-box"><span id="seconds">00</span><small>Seg</small></div>
+          </div>
+
+          <div class="dress-code-box">
+            <span>☁️ Dress Code:</span> <strong>Negro / Rojo / Casual</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIAPOSITIVA 3: FECHA Y LUGAR -->
+<section class="slide">
+  <div class="slide-inner">
+    <h2 class="slide-heading">COORDENADAS SECRETAS</h2>
+
+    <div class="date-card">
+      <span class="month">ABRIL</span>
+      <div class="day-big">22</div>
+      <span class="day-detail">JUEVES • 7:00 P.M.</span>
+    </div>
+
+    <div class="location-card">
+      <p class="venue">📍 Guarida Akatsuki</p>
+      <p class="address">Pativilca / Barranca</p>
+    </div>
+
+    <a id="btn-maps" href="#" target="_blank" class="btn-akatsuki full-btn">
+      🗺️ ABRIR EN GOOGLE MAPS
+    </a>
+  </div>
+</section>
+
+      <!-- DIAPOSITIVA 4: CONFIRMACIÓN INTELIGENTE POR WHATSAPP -->
+      <section class="slide">
+        <div class="slide-inner">
+          <img src="img/cuervo.png" alt="Cuervo" class="crow-icon floating" />
+          <h2 class="slide-heading">CONFIRMA TU ASISTENCIA</h2>
+          <p class="slide-sub">Escribe tu nombre para enviar tu respuesta directa por WhatsApp</p>
+
+          <div class="rsvp-form">
+            <input type="text" id="guest-name" placeholder="Escribe tu nombre completo..." class="input-dark" />
+            <select id="guest-status" class="input-dark">
+              <option value="¡Confirmo mi asistencia! Ahí estaré 🔴">✅ Asistiré al evento</option>
+              <option value="Lamentablemente no podré asistir esta vez 🙏">❌ No podré asistir</option>
+            </select>
+
+            <button id="send-rsvp" class="btn-wsp full-btn">
+              💬 ENVIAR CONFIRMACIÓN
+            </button>
+          </div>
+
+          <p class="closing-phrase">“Nos vemos bajo la luna roja.”</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Flechas inferiores para navegar también con toque -->
+    <div class="nav-arrows">
+      <button id="prev-btn" class="arrow-btn">‹ Anterior</button>
+      <button id="next-btn" class="arrow-btn">Siguiente ›</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
